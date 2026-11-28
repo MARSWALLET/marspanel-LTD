@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Monochrome globe and gear M logo</title>
+  <desc id="desc">A dark globe inside an open gear, paired with a bold geometric letter M.</desc>
+  <style>
+    :root {
+      color: var(--logo-color, #171717);
+      --logo-color: #171717;
+      --globe-light: #777;
+      --globe-mid: #292929;
+      --globe-dark: #090909;
+      --edge: #050505;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --logo-color: #f4f4f4;
+        --globe-light: #b8b8b8;
+        --globe-mid: #777;
+        --globe-dark: #242424;
+        --edge: #111;
+      }
+    }
+    .solid { fill: var(--logo-color); }
+    .gear {
+      fill: var(--logo-color);
+      stroke: color-mix(in srgb, var(--logo-color) 72%, #000);
+      stroke-width: 5;
+      stroke-linejoin: bevel;
+    }
+    .m-shape {
+      fill: var(--logo-color);
+      stroke: color-mix(in srgb, var(--logo-color) 75%, #000);
+      stroke-width: 5;
+      stroke-linejoin: bevel;
+    }
+  </style>
+  <defs>
+    <radialGradient id="globe" cx="34%" cy="24%" r="78%">
+      <stop offset="0" stop-color="var(--globe-light)"/>
+      <stop offset=".34" stop-color="var(--globe-mid)"/>
+      <stop offset="1" stop-color="var(--globe-dark)"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="var(--logo-color)" stop-opacity=".95"/>
+      <stop offset=".55" stop-color="var(--logo-color)" stop-opacity=".35"/>
+      <stop offset="1" stop-color="var(--logo-color)" stop-opacity=".95"/>
+    </linearGradient>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="160%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="8"/>
+      <feOffset dx="7" dy="11" result="offset"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".32"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="sphereClip">
+      <circle cx="397" cy="500" r="145"/>
+    </clipPath>
+  </defs>
+
+  <g filter="url(#shadow)">
+    <!-- Open gear surrounding the globe -->
+    <path class="gear" d="
+      M 489 284 L 489 211 L 433 211 L 425 260
+      L 380 275 L 346 238 L 302 271 L 326 315
+      L 299 355 L 251 349 L 232 405 L 276 428
+      L 274 477 L 229 500 L 247 557 L 295 551
+      L 320 593 L 296 637 L 342 671 L 376 634
+      L 423 649 L 432 697 L 489 697 L 489 630
+      L 451 630 L 411 619 L 376 598 L 346 566
+      L 326 526 L 319 482 L 326 438 L 347 397
+      L 378 365 L 417 343 L 460 332 L 489 332 Z"/>
+
+    <!-- Outer bevel/ring around the globe -->
+    <circle cx="397" cy="500" r="161" fill="none" stroke="url(#rim)" stroke-width="13"/>
+    <circle cx="397" cy="500" r="151" fill="none" stroke="var(--edge)" stroke-opacity=".75" stroke-width="5"/>
+
+    <!-- Globe -->
+    <circle cx="397" cy="500" r="145" fill="url(#globe)" stroke="var(--edge)" stroke-width="5"/>
+    <g clip-path="url(#sphereClip)" fill="none" stroke="var(--edge)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".85">
+      <!-- Simplified raised continent outlines -->
+      <path d="M278 409 l15 -20 19 -8 8 -17 22 -8 9 11 18 -5 12 13 -9 15 -18 6 -8 20 -17 8 -12 24 -22 7 -14 -14 4 -18 -16 -14z"/>
+      <path d="M351 351 l13 -17 19 -5 10 -15 19 2 8 14 -8 12 -18 4 -9 16 -17 2z"/>
+      <path d="M423 364 l15 -17 22 3 10 14 19 4 7 19 -15 9 -17 -7 -12 10 -21 -9 -13 -15z"/>
+      <path d="M469 420 l20 -8 17 13 20 2 13 18 -8 17 -20 -3 -12 15 -22 -7 -9 -21z"/>
+      <path d="M413 448 l20 -17 25 4 18 17 17 25 -5 24 -18 17 -5 29 -18 23 -5 31 -21 18 -11 -22 5 -30 -13 -20 8 -28 -12 -21 6 -24 -12 -26z"/>
+      <path d="M291 488 l22 -8 17 12 17 2 13 19 -8 15 -20 -4 -14 12 -22 -8 -13 -17z"/>
+      <path d="M315 559 l18 -12 20 8 13 20 -8 22 -18 11 -15 -14z"/>
+      <path d="M370 603 l18 -12 16 8 7 22 -13 17 -19 -7z"/>
+      <path d="M496 560 l17 -9 18 11 6 20 -17 13 -18 -9z"/>
+      <path d="M520 378 l14 -7 11 12 -7 13 -16 -3z"/>
+      <path d="M349 426 l12 -7 10 8 -4 13 -13 1z"/>
+    </g>
+    <!-- Subtle highlight on the sphere -->
+    <path d="M294 412 C327 367 379 345 426 361" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="8" stroke-linecap="round"/>
+
+    <!-- Geometric M mark, integrated beside the gear -->
+    <path class="m-shape" d="
+      M 687 218
+      L 861 218
+      L 861 687
+      L 765 687
+      L 765 365
+      L 657 687
+      L 584 687
+      L 560 605
+      L 641 218
+      Z"/>
+  </g>
+</svg>

@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Marspanel
 
-## Getting Started
+Corporate marketing site for **Marspanel** — software development, cloud, digital products, AI, and related technology services.
 
-First, run the development server:
+## Stack
+
+- [Next.js](https://nextjs.org/) (App Router)
+- TypeScript + Tailwind CSS
+- [Phosphor Icons](https://phosphoricons.com/)
+
+## Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Company details (CAC / RC number)
 
-To learn more about Next.js, take a look at the following resources:
+Edit [`lib/site-config.ts`](lib/site-config.ts):
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```ts
+registration: {
+  rcNumber: "RC 123456", // set when CAC is ready
+  rcPlaceholder: "...",  // ignored when rcNumber is set
+  entityType: "Private Company Limited by Shares",
+},
+contact: {
+  email: "hello@marspanel.app",
+  phone: "+234 ...",
+  address: "Your office address",
+},
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The footer and About page use these values automatically.
 
-## Deploy on Vercel
+## Contact form email (optional)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Submissions are validated server-side in [`app/actions/contact.ts`](app/actions/contact.ts). By default, successful submissions are logged on the server. To send email, integrate Resend, Nodemailer, or your provider in that action and add the required environment variables to `.env.local`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deployment
+
+Deploy on [Vercel](https://vercel.com/) or any platform that supports Next.js. Set `siteConfig.url` in `lib/site-config.ts` to your production domain for correct Open Graph metadata.
+
+## Logo
+
+Brand logo (SVG): [`public/logo.svg`](public/logo.svg), rendered via [`components/MarspanelMark.tsx`](components/MarspanelMark.tsx)

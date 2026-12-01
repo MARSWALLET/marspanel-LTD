@@ -8,7 +8,7 @@ export function Footer() {
     <footer className="border-t-2 border-border bg-surface">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-12">
-          <div className="md:col-span-5">
+          <div className="md:col-span-4">
             <Link
               href="/"
               className="focus-ring inline-flex items-center gap-2.5 rounded-lg"
@@ -38,10 +38,26 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="md:col-span-3">
+          <div className="md:col-span-2">
             <p className="text-sm font-bold text-foreground">Company</p>
             <ul className="mt-4 flex flex-col gap-2.5">
               {siteConfig.nav.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="focus-ring text-sm font-medium text-muted transition-colors hover:text-foreground"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="md:col-span-2">
+            <p className="text-sm font-bold text-foreground">Legal</p>
+            <ul className="mt-4 flex flex-col gap-2.5">
+              {siteConfig.legalNav.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
@@ -66,7 +82,14 @@ export function Footer() {
                 </a>
               </li>
               {siteConfig.contact.phone ? (
-                <li>{siteConfig.contact.phone}</li>
+                <li>
+                  <a
+                    href={`tel:${siteConfig.contact.phone}`}
+                    className="focus-ring font-mono font-semibold text-foreground underline decoration-border-strong decoration-2 underline-offset-4 transition-colors hover:decoration-accent"
+                  >
+                    {siteConfig.contact.phone}
+                  </a>
+                </li>
               ) : null}
               {siteConfig.contact.address ? (
                 <li>{siteConfig.contact.address}</li>

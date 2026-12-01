@@ -13,8 +13,8 @@ export const siteConfig = {
     entityType: "Corporate Affairs Commission (CAC) Registered",
   },
   contact: {
-    email: "hello@marspanel.app",
-    phone: null as string | null,
+    email: "saheedsuleiman4955@gmail.com",
+    phone: "+2349065344402",
     address: null as string | null,
   },
   copyrightStartYear: 2026,
@@ -28,6 +28,11 @@ export const siteConfig = {
     { label: "Services", href: "/services" },
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
+  ],
+  legalNav: [
+    { label: "Privacy Policy", href: "/privacy" },
+    { label: "Terms of Service", href: "/terms" },
+    { label: "Cookie Policy", href: "/cookies" },
   ],
 } as const;
 

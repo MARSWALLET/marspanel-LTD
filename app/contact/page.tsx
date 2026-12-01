@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { EnvelopeSimple, SealCheck } from "@phosphor-icons/react/dist/ssr";
+import { EnvelopeSimple, Phone, SealCheck } from "@phosphor-icons/react/dist/ssr";
 import { ContactForm } from "@/components/ContactForm";
 import { siteConfig } from "@/lib/site-config";
 
@@ -41,6 +41,23 @@ export default function ContactPage() {
                   </a>
                 </div>
               </div>
+
+              {siteConfig.contact.phone ? (
+                <div className="solid-surface flex items-center gap-4 rounded-xl border-2 border-border bg-surface p-5">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border-2 border-border-strong bg-background text-foreground">
+                    <Phone size={20} weight="bold" aria-hidden />
+                  </div>
+                  <div>
+                    <p className="text-xs font-semibold text-muted">Phone</p>
+                    <a
+                      href={`tel:${siteConfig.contact.phone}`}
+                      className="focus-ring font-mono text-sm font-bold text-foreground underline decoration-border-strong decoration-2 underline-offset-4 hover:decoration-accent"
+                    >
+                      {siteConfig.contact.phone}
+                    </a>
+                  </div>
+                </div>
+              ) : null}
 
               <div className="solid-surface flex items-center gap-4 rounded-xl border-2 border-border bg-surface p-5">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border-2 border-border-strong bg-background text-accent">

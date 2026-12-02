@@ -15,7 +15,7 @@ const sections = [
   },
   {
     title: "2. Scope of services",
-    body: `${siteConfig.name} provides custom software engineering, IT consulting, cloud architecture, digital platforms, AI automation, branding, hosting infrastructure, and technology advisory services. Specific deliverables, timelines, pricing, and service levels are governed by a separate written agreement or Statement of Work signed by both parties.`,
+    body: `${siteConfig.name} provides custom software engineering, cloud architecture, digital platforms, AI automation, branding, hosting infrastructure, and technology advisory services. Specific deliverables, timelines, pricing, and service levels are governed by a separate written agreement or Statement of Work signed by both parties.`,
   },
   {
     title: "3. Intellectual property",

@@ -79,11 +79,10 @@ export const services: Service[] = [
   {
     slug: "it-cloud",
     icon: "cloud",
-    title: "IT Consulting, Cloud & Digital Solutions",
+    title: "Cloud & Digital Solutions",
     summary:
-      "Strategic technology guidance, secure cloud operations, and integrated digital platforms.",
+      "Secure cloud operations, database engineering, and integrated digital platforms.",
     bullets: [
-      "Information technology consulting",
       "Cloud computing and database management",
       "Cybersecurity and API integration",
       "Technical support and system maintenance",

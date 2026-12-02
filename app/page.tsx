@@ -133,7 +133,7 @@ export default function Home() {
               </article>
             </Reveal>
 
-            {/* Cell 2: Solid elevated card (Cloud & Consulting) */}
+            {/* Cell 2: Solid elevated card (Cloud & Digital Solutions) */}
             <Reveal delay={0.08} className="lg:col-span-5">
               <article className="solid-surface flex h-full flex-col justify-between rounded-xl border-2 border-border-strong bg-surface-elevated p-6 sm:p-8">
                 <div>
